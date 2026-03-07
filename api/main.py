@@ -391,7 +391,7 @@ def predict(
     # PREDICT
     # ---------------------------------------------
     probability = model.predict_proba(data_scaled)[0][1]
-    prediction = "Yes" if probability > 0.53 else "No"
+    prediction = "Yes" if probability > 0.51 else "No"
 
     # Retention Message -----------------------------------------------------------------------------
     # Generate LLM message if churn predicted
