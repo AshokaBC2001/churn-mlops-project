@@ -26,8 +26,8 @@ stages:
       size: 1499
     - path: models/random_forest.pkl
       hash: md5
-      md5: 798f6514a64aa436fe9b81fb21d60e44
-      size: 11712217
+      md5: 6bb4aa1ec13565bc499429d54d72946f
+      size: 7894297
     - path: models/xgboost.pkl
       hash: md5
       md5: dab9eb53e32bc827616d3dd029c4b345
@@ -60,8 +60,8 @@ stages:
       size: 1499
     - path: models/random_forest.pkl
       hash: md5
-      md5: 798f6514a64aa436fe9b81fb21d60e44
-      size: 11712217
+      md5: 6bb4aa1ec13565bc499429d54d72946f
+      size: 7894297
     - path: models/xgboost.pkl
       hash: md5
       md5: dab9eb53e32bc827616d3dd029c4b345
