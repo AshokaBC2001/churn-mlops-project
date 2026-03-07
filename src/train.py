@@ -99,24 +99,6 @@ def evaluate_and_log(model, model_name, phase):
     mlflow.log_metric("f1_score",  f1)
     mlflow.log_metric("roc_auc",   roc_auc)
 
-    # Confusion matrix
-    cm = confusion_matrix(y_test, preds)
-    plt.figure()
-    plt.imshow(cm, cmap="Blues")
-    plt.title(f"{model_name} ({phase}) Confusion Matrix")
-    plt.colorbar()
-    plt.xlabel("Predicted")
-    plt.ylabel("Actual")
-    plt.savefig("confusion_matrix.png")
-    mlflow.log_artifact("confusion_matrix.png")
-    plt.close()
-
-    # ROC curve
-    RocCurveDisplay.from_predictions(y_test, probs)
-    plt.savefig("roc_curve.png")
-    mlflow.log_artifact("roc_curve.png")
-    plt.close()
-
     # Log model
     signature = infer_signature(X_test, preds)
     mlflow.sklearn.log_model(
