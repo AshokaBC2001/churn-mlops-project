@@ -1,0 +1,108 @@
+schema: '2.0'
+stages:
+  training:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: d2206bdd05fe27d0f69638a3614e8190
+      size: 3318595
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: f597c5156799e0428077438ebc926949
+      size: 16909
+    - path: src/train.py
+      hash: md5
+      md5: 33f5d2badb55bce79d86a3ce32254d9a
+      size: 8288
+    outs:
+    - path: models/best_model.pkl
+      hash: md5
+      md5: dab9eb53e32bc827616d3dd029c4b345
+      size: 121260
+    - path: models/logistic_regression.pkl
+      hash: md5
+      md5: 322f467c7637061a40b01d1da9e0248c
+      size: 1499
+    - path: models/random_forest.pkl
+      hash: md5
+      md5: 798f6514a64aa436fe9b81fb21d60e44
+      size: 11712217
+    - path: models/xgboost.pkl
+      hash: md5
+      md5: dab9eb53e32bc827616d3dd029c4b345
+      size: 121260
+  data_ingestion:
+    cmd: python src/data_ingestion.py
+    deps:
+    - path: data/raw/Churn Prediction DataSet.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/data_ingestion.py
+      hash: md5
+      md5: 9abcdd925f8287e72c1e5c093c585e64
+      size: 1880
+  evaluation:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 7fe866cd670309ee3d269d6f1045d0f7
+      size: 830190
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: e958151f165f7f472b725188c9e97a20
+      size: 4234
+    - path: models/logistic_regression.pkl
+      hash: md5
+      md5: 322f467c7637061a40b01d1da9e0248c
+      size: 1499
+    - path: models/random_forest.pkl
+      hash: md5
+      md5: 798f6514a64aa436fe9b81fb21d60e44
+      size: 11712217
+    - path: models/xgboost.pkl
+      hash: md5
+      md5: dab9eb53e32bc827616d3dd029c4b345
+      size: 121260
+    - path: src/evaluate.py
+      hash: md5
+      md5: e9ea73af9a476b59642afa7a0dde3891
+      size: 14289
+  preprocessing:
+    cmd: python src/preprocessing.py
+    deps:
+    - path: data/raw/Churn Prediction DataSet.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/preprocessing.py
+      hash: md5
+      md5: d81d3a1ce501b9c933cac77f23b79f35
+      size: 3719
+    outs:
+    - path: data/processed/X_test.csv
+      hash: md5
+      md5: 7fe866cd670309ee3d269d6f1045d0f7
+      size: 830190
+    - path: data/processed/X_train.csv
+      hash: md5
+      md5: d2206bdd05fe27d0f69638a3614e8190
+      size: 3318595
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: e958151f165f7f472b725188c9e97a20
+      size: 4234
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: f597c5156799e0428077438ebc926949
+      size: 16909
+    - path: models/feature_columns.json
+      hash: md5
+      md5: a4d672089d664ae4337f8fba05d2d4fe
+      size: 737
+    - path: models/scaler.pkl
+      hash: md5
+      md5: 725278b5e0457c4f854659b8c44bb66c
+      size: 2263

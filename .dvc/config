@@ -1,0 +1,11 @@
+[core]
+    remote = origin
+['remote "origin"']
+    url = https://dagshub.com/ashokabc2001/churn-mlops-project.dvc
+    auth = basic
+    user = ashokabc2001
+    password = 1d4e8253d81af9813dbfac38eb08945107e127a6
+['remote "myremote"']
+    url = https://dagshub.com/ashokabc2001/churn-mlops-project.dvc
+    connect_timeout = 300
+    read_timeout = 300

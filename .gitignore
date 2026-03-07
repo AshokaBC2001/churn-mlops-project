@@ -1,0 +1,40 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# MLflow experiments
+mlruns/
+
+# IDE
+.vscode/
+.idea/
+
+# DVC tracked outputs - models
+models/
+
+# DVC tracked outputs - processed data
+data/processed/
+
+# DVC internal
+.dvc/tmp
+.dvc/cache
+evaluate/
+
+confusion_matrix.png
+
+roc_curve.png
+/evaluate
