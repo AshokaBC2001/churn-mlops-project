@@ -23,7 +23,7 @@ services:
 
     volumes:
       - ./dags:/opt/airflow/dags
-      - ../src:/opt/airflow/src
+      - ../:/opt/airflow/project
 
   airflow-webserver:
     image: apache/airflow:2.9.0-python3.11
@@ -36,7 +36,7 @@ services:
 
     volumes:
       - ./dags:/opt/airflow/dags
-      - ../src:/opt/airflow/src
+      - ../:/opt/airflow/project
 
     environment:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -53,7 +53,7 @@ services:
 
     volumes:
       - ./dags:/opt/airflow/dags
-      - ../src:/opt/airflow/src
+      - ../:/opt/airflow/project
 
     environment:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
