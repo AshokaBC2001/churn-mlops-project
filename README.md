@@ -65,24 +65,27 @@ Pipeline stages:
 4. Evaluation  
 
 Run:
-bash
+```
 dvc repro
+```
 ---
 
-🛠️ Airflow DAG
+## 🛠️ Airflow DAG
 
 Automates:
-Data ingestion
-Feature engineering
-Model training
-Model evaluation
-Model registration
+
+✔ Data ingestion  
+✔ Feature engineering  
+✔ Model training  
+✔ Model evaluation  
+✔ Model registration  
+
 ---
 
 📡 API Deployment
 
 The trained model is deployed using FastAPI.
-
+```
 Endpoint:
 POST /predict
 
@@ -92,7 +95,7 @@ Example Response:
   "churn_probability": 0.82,
   "prediction": "Yes"
 }
-
+```
 ---
 
 ## 🖥️ User Interface
@@ -109,9 +112,10 @@ It provides a simple interface to interact with the prediction system.
 📈 Prediction Result & LLM Output
 
 After submission, the system displays:
-Churn probability score
-Final prediction (Yes / No)
-AI-generated retention message
+
+✔ Churn probability score  
+✔ Final prediction (Yes / No)  
+✔ AI-generated retention message  
 
 The UI communicates with the FastAPI backend and dynamically renders results.
 
@@ -125,8 +129,7 @@ When a customer is predicted to churn, the system generates a personalized reten
 
 💡 Example Output
 
-Dear customer, based on your Fiber subscription and long tenure,
-we are offering a loyalty discount and free streaming upgrade.
+"Stay with us and enjoy a 20% discount on your monthly charges for 3 months, plus a free upgrade to premium customer support!"
 
 ⚙️ Workflow
 Model predicts churn
@@ -136,15 +139,22 @@ Output is displayed in the UI
 
 ---
 
-🐳 Docker Support
+## 🐳 Docker Support
 
-Build
+This project is containerized using Docker for easy deployment and portability.
+
+### 🔧 Build Docker Image
+```bash
 docker build -t churn-api .
+```
 Run
+```
 docker run -p 8000:8000 churn-api
+```
 ---
 
 ## 📂 Project Structure
+```
 churn-mlops-project/
 │
 ├── data/
@@ -199,7 +209,7 @@ churn-mlops-project/
 ├── dvc.yaml                                   # DVC pipeline stage definitions
 ├── requirements.txt                           # Python package dependencies
 └── README.md                                  # Setup instructions and usage guide
-
+```
 ---
 ## 📊 MLflow Tracking
 
@@ -213,6 +223,8 @@ Used for experiment comparison and reproducibility.
 ---
 
 🚀 How to Run
+
+```bash
 git clone <your-repo-url>
 cd churn-mlops-project
 
@@ -220,6 +232,7 @@ pip install -r requirements.txt
 dvc repro
 airflow standalone
 uvicorn api.main:app --reload
+```
 
 ---
 
@@ -238,7 +251,7 @@ uvicorn api.main:app --reload
 
 👨‍💻 Author
 
-Ashoka B Chandrasiri
+**Ashoka B Chandrasiri**  
 Data Science Student
 
 ---
