@@ -143,7 +143,7 @@ Output is displayed in the UI
 
 This project is containerized using Docker for easy deployment and portability.
 
-### 🔧 Build Docker Image
+🔧 Build Docker Image
 ```bash
 docker build -t churn-api .
 ```
